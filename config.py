@@ -113,6 +113,32 @@ AMAZON_CATEGORIES = {
 # === AliExpress ===
 ALIEXPRESS_SEARCH_URL = "https://www.aliexpress.com/wholesale"
 
+# === CJdropshipping API 2.0 ===
+# Official API — the reliable way to read real CJ prices, stock and shipping.
+# Get credentials: CJ account > Authorization > API (free). Then set in .env:
+#   CJ_EMAIL=you@example.com
+#   CJ_API_KEY=your-api-key
+# The access token is cached to data/cj_token.json (CJ rate-limits the token
+# endpoint to 1 request / 5 minutes, so we must reuse it).
+CJ_EMAIL = os.getenv("CJ_EMAIL", "")
+CJ_API_KEY = os.getenv("CJ_API_KEY", "")
+CJ_API_BASE = "https://developers.cjdropshipping.com/api2.0/v1"
+CJ_TOKEN_FILE = DATA_DIR / "cj_token.json"
+
+# Winter / seasonal keywords for the "cozy winter store" concept.
+CJ_WINTER_KEYWORDS = [
+    "wool socks",
+    "thermal socks",
+    "merino wool socks",
+    "touchscreen gloves",
+    "thermal gloves",
+    "winter gloves",
+    "knitted beanie scarf set",
+    "fleece beanie",
+    "heated scarf",
+    "neck warmer",
+]
+
 # === Price Monitor ===
 TRACKED_PRODUCTS = [
     # {"name": "Product Name", "url": "https://...", "target_price": 5.99}

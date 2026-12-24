@@ -14,6 +14,7 @@ Available bots (in execution order):
   demand       - Amazon autocomplete demand scanner
   ebay         - eBay sold listings scanner
   aliexpress   - AliExpress product research
+  cj           - CJdropshipping product research (API)
   prices       - Price monitor
   competitors  - Competitor store tracker
   discover     - Auto-discover competitor stores
@@ -34,6 +35,7 @@ BOTS = {
     "demand": ("amazon_demand", "scan_demand"),
     "ebay": ("ebay_scanner", "run_ebay_scan"),
     "aliexpress": ("aliexpress_scanner", "run_aliexpress_scan"),
+    "cj": ("cj_scanner", "run_cj_scan"),
     "prices": ("price_monitor", "check_prices"),
     "competitors": ("competitor_tracker", "run_competitor_scan"),
     "discover": ("competitor_finder", "discover_competitors"),
@@ -43,7 +45,7 @@ BOTS = {
 # Default order — optimized for data dependencies
 DEFAULT_ORDER = [
     "trends", "amazon", "demand", "ebay",
-    "aliexpress", "prices", "competitors", "report",
+    "aliexpress", "cj", "prices", "competitors", "report",
 ]
 
 
